@@ -19,6 +19,7 @@ import type { PriceGroup } from '@/config/pricing';
 import { supabase } from '@/services/supabase';
 
 type Props = { open: boolean; onClose: () => void };
+const ADMIN_EMAIL = 'keshav@gmail.com';
 
 const emptyWorkshop = (): Workshop => ({
   id: crypto.randomUUID(),
@@ -37,7 +38,12 @@ export default function AdminPanel({ open, onClose }: Props) {
   const [loggedIn, setLoggedIn] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [recoveringPassword, setRecoveringPassword] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery',
+  );
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const [tab, setTab] = useState<'workshops' | 'workshop-bookings' | 'appointment-bookings' | 'pricing'>('workshops');
   const [workshops, setWorkshops] = useState<Workshop[]>([]);
@@ -51,12 +57,18 @@ export default function AdminPanel({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = 'hidden';
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setRecoveringPassword(true);
+    });
     let active = true;
     supabase.auth.getSession()
       .then(({ data, error: sessionError }) => {
         if (sessionError) throw sessionError;
-        if (active && data.session?.user.email?.toLowerCase() === 'keshav@gmail.com') {
+        if (!active || !data.session) return;
+        if (data.session.user.email?.toLowerCase() === ADMIN_EMAIL) {
           setLoggedIn(true);
+        } else {
+          void supabase.auth.signOut();
         }
       })
       .catch((sessionError: unknown) => {
@@ -65,6 +77,7 @@ export default function AdminPanel({ open, onClose }: Props) {
       });
     return () => {
       active = false;
+      authListener.subscription.unsubscribe();
       document.body.style.overflow = '';
     };
   }, [open]);
@@ -101,10 +114,11 @@ export default function AdminPanel({ open, onClose }: Props) {
       });
       if (authError) {
         console.error('Admin sign-in failed.', authError);
-        setError('Sign-in failed. Check your email and password.');
-      } else if (data.user?.email?.toLowerCase() === 'keshav@gmail.com') {
+        setError('Sign-in failed. If you have not created this Supabase Auth user yet, create it in Supabase Dashboard > Authentication > Users, then try again or request a password reset.');
+      } else if (data.user?.email?.toLowerCase() === ADMIN_EMAIL) {
         setLoggedIn(true);
         setError('');
+        setNotice('');
       } else {
         const { error: signOutError } = await supabase.auth.signOut();
         if (signOutError) console.error('Could not end unauthorized admin session.', signOutError);
@@ -113,6 +127,60 @@ export default function AdminPanel({ open, onClose }: Props) {
     } catch (authError) {
       console.error('Admin sign-in could not be completed.', authError);
       setError('Sign-in could not be completed. Please try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const requestPasswordReset = async () => {
+    if (email.trim().toLowerCase() !== ADMIN_EMAIL) {
+      setError(`Enter the admin email address (${ADMIN_EMAIL}) first.`);
+      return;
+    }
+    setSaving(true);
+    setError('');
+    setNotice('');
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(ADMIN_EMAIL, {
+        redirectTo: window.location.origin,
+      });
+      if (resetError) throw resetError;
+      setNotice('If this admin account exists, a password-reset link has been sent to its email address.');
+    } catch (resetError) {
+      console.error('Could not send admin password reset.', resetError);
+      setError('Could not send the reset email. Check the Supabase Auth redirect URL settings and try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const updateRecoveredPassword = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (newPassword.length < 8) {
+      setError('Choose a password with at least 8 characters.');
+      return;
+    }
+    setSaving(true);
+    setError('');
+    try {
+      const { data, error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+      if (updateError) throw updateError;
+      if (data.user?.email?.toLowerCase() !== ADMIN_EMAIL) {
+        await supabase.auth.signOut();
+        setRecoveringPassword(false);
+        setError('This account is not authorized for admin access.');
+        return;
+      }
+      setEmail(ADMIN_EMAIL);
+      setPassword('');
+      setNewPassword('');
+      setRecoveringPassword(false);
+      setLoggedIn(true);
+      setNotice('');
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    } catch (updateError) {
+      console.error('Could not update the admin password.', updateError);
+      setError('Could not update the password. Open the latest reset link and try again.');
     } finally {
       setSaving(false);
     }
@@ -219,7 +287,18 @@ export default function AdminPanel({ open, onClose }: Props) {
           <button onClick={onClose} className="p-2" aria-label="Close admin panel"><X size={22} /></button>
         </header>
 
-        {!loggedIn ? (
+        {recoveringPassword ? (
+          <form onSubmit={updateRecoveredPassword} className="m-auto w-full max-w-sm px-6">
+            <div className="text-center mb-8">
+              <ShieldCheck className="mx-auto text-burgundy" size={34} />
+              <h3 className="font-display text-3xl mt-4">Set a new password</h3>
+            </div>
+            <label className="form-label" htmlFor="admin-new-password">New password</label>
+            <input id="admin-new-password" type="password" autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} minLength={8} required className="form-field" />
+            {error && <p role="alert" className="mt-4 text-sm text-burgundy">{error}</p>}
+            <button type="submit" disabled={saving} className="btn-primary mt-5 w-full disabled:opacity-60">{saving ? 'Updating…' : 'Update Password'}</button>
+          </form>
+        ) : !loggedIn ? (
           <form onSubmit={login} className="m-auto w-full max-w-sm px-6">
             <div className="text-center mb-8">
               <ShieldCheck className="mx-auto text-burgundy" size={34} />
@@ -229,7 +308,10 @@ export default function AdminPanel({ open, onClose }: Props) {
               <div><label className="form-label" htmlFor="admin-email">Email</label><input id="admin-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="form-field" /></div>
               <div><label className="form-label" htmlFor="admin-password">Password</label><input id="admin-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required className="form-field" /></div>
               {error && <p className="text-sm text-burgundy">{error}</p>}
+              {notice && <p role="status" className="text-sm text-espresso/70">{notice}</p>}
               <button type="submit" disabled={saving} className="btn-primary w-full disabled:opacity-60">{saving ? 'Signing in…' : 'Sign In'}</button>
+              <button type="button" onClick={requestPasswordReset} disabled={saving} className="w-full text-sm text-burgundy underline underline-offset-4 disabled:opacity-60">Forgot password? Send reset email</button>
+              <p className="text-xs leading-relaxed text-taupe">Admin access uses Supabase Auth. The previous browser-only password is no longer valid.</p>
             </div>
           </form>
         ) : (

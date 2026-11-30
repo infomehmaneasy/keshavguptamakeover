@@ -28,7 +28,9 @@ export default function App() {
   const [bookingServiceId, setBookingServiceId] = useState<string | undefined>(undefined);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileBarVisible, setMobileBarVisible] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery',
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);

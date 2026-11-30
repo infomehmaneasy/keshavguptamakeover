@@ -31,8 +31,15 @@ export type AppointmentBooking = {
   createdAt: string;
 };
 
-function raiseIfError(error: { message: string } | null) {
-  if (error) throw new Error(error.message);
+function raiseIfError(error: { message: string; code?: string } | null) {
+  if (!error) return;
+  if (error.code === 'PGRST205' || error.code === '42P01') {
+    throw new Error('Supabase database is not initialized. Run supabase/schema.sql in the Supabase SQL Editor.');
+  }
+  if (error.code === 'PGRST116') {
+    throw new Error('Supabase settings are missing. Run supabase/schema.sql again to initialize them.');
+  }
+  throw new Error(error.message);
 }
 
 export async function getPricing(): Promise<PriceGroup[]> {
@@ -46,11 +53,14 @@ export async function getPricing(): Promise<PriceGroup[]> {
 }
 
 export async function savePricing(groups: PriceGroup[]) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('makeover_settings')
     .update({ pricing: groups, updated_at: new Date().toISOString() })
-    .eq('id', true);
+    .eq('id', true)
+    .select('id')
+    .maybeSingle();
   raiseIfError(error);
+  if (!data) throw new Error('Pricing settings are missing. Run supabase/schema.sql again to initialize them.');
   window.dispatchEvent(new Event('kgm-pricing-updated'));
 }
 

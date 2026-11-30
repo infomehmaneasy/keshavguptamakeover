@@ -100,7 +100,7 @@ export default function Footer({ onBook, onNav, onAdmin }: Props) {
                 Privacy note
               </summary>
               <p className="absolute bottom-full right-0 mb-3 w-72 max-w-[calc(100vw-2.5rem)] bg-ivory text-espresso p-4 text-xs leading-relaxed shadow-lg">
-                Enquiries open WhatsApp with the complete booking details. Workshop and appointment records are stored locally in this browser for admin review.
+                Enquiries open WhatsApp with the complete booking details. Workshop and appointment records are securely stored for admin review.
               </p>
             </details>
             <button

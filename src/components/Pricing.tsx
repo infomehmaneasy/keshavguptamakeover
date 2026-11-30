@@ -1,7 +1,7 @@
 import { CalendarDays } from '@/components/icons';
 import { useEffect, useState } from 'react';
 import { getPricing } from '@/services/store';
-import type { PriceGroup } from '@/config/pricing';
+import { pricingGroups as defaultPricingGroups, type PriceGroup } from '@/config/pricing';
 
 type Props = { onBook: () => void };
 
@@ -15,7 +15,8 @@ export default function Pricing({ onBook }: Props) {
         .then((groups) => { setPricingGroups(groups); setLoadError(''); })
         .catch((error: unknown) => {
           console.error('Could not load makeup pricing.', error);
-          setLoadError('Pricing is temporarily unavailable.');
+          setPricingGroups(defaultPricingGroups);
+          setLoadError('Showing the standard price list while live pricing is unavailable.');
         });
     };
     window.addEventListener('kgm-pricing-updated', refresh);
