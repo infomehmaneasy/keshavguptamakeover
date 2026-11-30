@@ -23,7 +23,7 @@ export default function Contact({ onBook }: Props) {
       {/* Background portrait */}
       <div className="absolute inset-0">
         <img
-          src="https://images.pexels.com/photos/3363204/pexels-photo-3363204.jpeg?auto=compress&cs=tinysrgb&w=1400"
+          src="/makeup/mk14.JPG"
           alt=""
           aria-hidden="true"
           loading="lazy"

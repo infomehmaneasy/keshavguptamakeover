@@ -1,6 +1,6 @@
 import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, CalendarDays, Play } from '@/components/icons';
+import { X, ChevronLeft, ChevronRight, CalendarDays } from '@/components/icons';
 import { portfolioItems, portfolioCategories } from '@/config/portfolio';
 import type { PortfolioCategory, PortfolioItem } from '@/config/portfolio';
 import { useReducedMotion } from '@/hooks/useReveal';
@@ -91,33 +91,13 @@ export default function Portfolio({ onBook }: Props) {
                   className="group block w-full text-left"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-espresso/5">
-                    {item.media.type === 'video' ? (
-                      <>
-                        <img
-                          src={item.media.poster}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <span className="absolute inset-0 flex items-center justify-center">
-                          <span className="grid size-12 place-items-center rounded-full border border-ivory/75 bg-espresso/35 text-ivory backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
-                            <Play size={16} fill="currentColor" strokeWidth={1.5} />
-                          </span>
-                        </span>
-                        <span className="absolute top-3 right-3 bg-espresso/65 px-2 py-1 text-[8px] uppercase tracking-widest text-ivory">
-                          Film
-                        </span>
-                      </>
-                    ) : (
-                      <img
-                        src={item.media.src}
-                        alt={item.caption}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"
-                      />
-                    )}
+                    <img
+                      src={item.media.src}
+                      alt={item.caption}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
                   <div className="pt-4">
                     <p className="eyebrow !text-[10px] !tracking-widest">{item.category}</p>
@@ -181,22 +161,11 @@ export default function Portfolio({ onBook }: Props) {
               className="max-w-5xl w-full max-h-[calc(100svh-2rem)] overflow-y-auto no-scrollbar flex flex-col"
             >
               <div className="relative max-h-[55svh] sm:max-h-[72vh] overflow-hidden">
-                {filtered[lightbox].media.type === 'video' ? (
-                  <video
-                    src={filtered[lightbox].media.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    aria-label={`${filtered[lightbox].title} video`}
-                    className="w-full max-h-[55svh] sm:max-h-[72vh] object-contain"
-                  />
-                ) : (
-                  <img
-                    src={filtered[lightbox].media.src}
-                    alt={filtered[lightbox].caption}
-                    className="w-full max-h-[55svh] sm:max-h-[72vh] object-contain"
-                  />
-                )}
+                <img
+                  src={filtered[lightbox].media.src}
+                  alt={filtered[lightbox].caption}
+                  className="w-full max-h-[55svh] sm:max-h-[72vh] object-contain"
+                />
               </div>
               <div className="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-ivory">
                 <div className="text-left">
@@ -205,9 +174,6 @@ export default function Portfolio({ onBook }: Props) {
                   </p>
                   <h3 className="font-display text-2xl">{filtered[lightbox].title}</h3>
                   <p className="text-sm text-ivory/60 mt-1">{filtered[lightbox].caption}</p>
-                  {filtered[lightbox].media.type === 'video' && (
-                    <p className="text-[9px] uppercase tracking-widest text-champagne/70 mt-2">Lookbook film</p>
-                  )}
                 </div>
                 <button
                   onClick={() => onBook(filtered[lightbox])}

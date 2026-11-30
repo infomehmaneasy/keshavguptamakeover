@@ -60,10 +60,6 @@ export default function InstagramFeed() {
           })}
         </div>
 
-        <p className="text-center text-xs text-taupe mt-5">
-          Reference photography shown for this prototype; it is not presented as verified Instagram content.
-        </p>
-
         <div className="text-center mt-10">
           <a
             href={artist.instagramUrl}

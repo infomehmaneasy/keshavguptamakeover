@@ -4,18 +4,20 @@ import { artist, contact, phoneLink, whatsappLink } from '@/config/artist';
 type Props = {
   onBook: () => void;
   onNav: (id: string) => void;
+  onAdmin: () => void;
 };
 
 const links = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
+  { id: 'workshop', label: 'Workshop' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'About' },
 ];
 
-export default function Footer({ onBook, onNav }: Props) {
+export default function Footer({ onBook, onNav, onAdmin }: Props) {
   const year = new Date().getFullYear();
   const whatsappHref = whatsappLink(`Hello ${artist.name}, I'd like to enquire about an appointment.`);
 
@@ -98,7 +100,7 @@ export default function Footer({ onBook, onNav }: Props) {
                 Privacy note
               </summary>
               <p className="absolute bottom-full right-0 mb-3 w-72 max-w-[calc(100vw-2.5rem)] bg-ivory text-espresso p-4 text-xs leading-relaxed shadow-lg">
-                This is a demonstration booking form. Enquiry details are not sent or stored by this site in demo mode. A live launch requires a configured booking service and a complete privacy policy.
+                Enquiries open WhatsApp with the complete booking details. Workshop and appointment records are stored locally in this browser for admin review.
               </p>
             </details>
             <button
@@ -106,6 +108,12 @@ export default function Footer({ onBook, onNav }: Props) {
               className="inline-flex items-center gap-1.5 text-xs text-ivory/40 hover:text-ivory/70 transition-colors"
             >
               Back to top <ArrowUp size={12} strokeWidth={1.5} />
+            </button>
+            <button
+              onClick={onAdmin}
+              className="text-xs text-ivory/40 hover:text-ivory/70 transition-colors"
+            >
+              Admin
             </button>
           </div>
         </div>

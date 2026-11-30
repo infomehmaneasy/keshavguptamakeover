@@ -27,4 +27,5 @@ export { default as Scissors } from 'lucide-react/dist/esm/icons/scissors.js';
 export { default as ShieldCheck } from 'lucide-react/dist/esm/icons/shield-check.js';
 export { default as Sparkles } from 'lucide-react/dist/esm/icons/sparkles.js';
 export { default as Star } from 'lucide-react/dist/esm/icons/star.js';
+export { default as Trash2 } from 'lucide-react/dist/esm/icons/trash-2.js';
 export { default as X } from 'lucide-react/dist/esm/icons/x.js';

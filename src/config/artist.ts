@@ -31,8 +31,8 @@ export const contact: ContactDetails = {
 
 export function whatsappLink(message: string): string | null {
   if (!contact.whatsapp) return null;
-  const base = `https://wa.me/${contact.whatsapp}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+  const base = `https://api.whatsapp.com/send?phone=${contact.whatsapp}`;
+  return message ? `${base}&text=${encodeURIComponent(message)}` : base;
 }
 
 export function phoneLink(): string {

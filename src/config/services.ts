@@ -39,8 +39,7 @@ export const services: Service[] = [
       'A pre-consultation is recommended to discuss your outfit, jewellery, and the overall mood you want to carry. Share inspiration images so the look is built around you, not imposed on you.',
     duration: null,
     startingPrice: '₹15,000',
-    image:
-      'https://images.pexels.com/photos/2531734/pexels-photo-2531734.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk1.JPG',
     icon: Crown,
   },
   {
@@ -56,8 +55,7 @@ export const services: Service[] = [
       'Bring references of your engagement outfit and the mood you want to set. We will refine the look together before the day.',
     duration: null,
     startingPrice: '₹10,000',
-    image:
-      'https://images.pexels.com/photos/35395104/pexels-photo-35395104.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk8.JPG',
     icon: Gem,
   },
   {
@@ -73,8 +71,7 @@ export const services: Service[] = [
       'Share your reception outfit and venue details. The look is balanced to suit both the room and the gown.',
     duration: null,
     startingPrice: '₹10,000',
-    image:
-      'https://images.pexels.com/photos/29354292/pexels-photo-29354292.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk9.JPG',
     icon: Sparkles,
   },
   {
@@ -90,8 +87,7 @@ export const services: Service[] = [
       'Tell us about the occasion and outfit so the intensity and palette match the moment.',
     duration: null,
     startingPrice: '₹3,500',
-    image:
-      'https://images.pexels.com/photos/18610284/pexels-photo-18610284.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk5.JPG',
     icon: PartyPopper,
   },
   {
@@ -107,8 +103,7 @@ export const services: Service[] = [
       'Describe the occasion and the level of formality. We will match the look to the moment.',
     duration: null,
     startingPrice: null,
-    image:
-      'https://images.pexels.com/photos/18089329/pexels-photo-18089329.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk2.JPG',
     icon: Star,
   },
   {
@@ -124,8 +119,7 @@ export const services: Service[] = [
       'Let us know your outfit, dupatta, and preferred hairstyle. Draping style is chosen to suit your silhouette and comfort.',
     duration: null,
     startingPrice: null,
-    image:
-      'https://images.pexels.com/photos/8242700/pexels-photo-8242700.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    image: '/makeup/mk16.JPG',
     icon: Scissors,
   },
 ];

@@ -7,9 +7,7 @@ export type PortfolioCategory =
   | 'Bridal Airbrush'
   | 'Celebrity Party';
 
-type PortfolioMedia =
-  | { src: string; type: 'image' }
-  | { src: string; type: 'video'; poster: string };
+type PortfolioMedia = { src: string; type: 'image' };
 
 export type PortfolioItem = {
   id: string;
@@ -24,59 +22,26 @@ export const portfolioCategories: { id: PortfolioCategory | 'All'; label: string
   { id: 'All', label: 'All Looks' },
   { id: 'Engagement', label: 'Engagement' },
   { id: 'Bridal', label: 'Bridal' },
-  { id: 'Cocktail', label: 'Cocktail' },
-  { id: 'Color Full', label: 'Color Full' },
-  { id: 'Bridal Airbrush', label: 'Bridal Airbrush' },
-  { id: 'Celebrity Party', label: 'Celebrity Party' },
+  { id: 'Reception', label: 'Reception' },
+  { id: 'Party Glam', label: 'Party Glam' },
+  { id: 'Soft Glam', label: 'Soft Glam' },
 ];
 
 export const portfolioItems: PortfolioItem[] = [
-  {
-    id: 'engagement-celebrity',
-    category: 'Engagement',
-    title: 'Engagement Glow',
-    caption: 'A polished, camera-ready finish for an unforgettable celebration.',
-    media: { src: '/1-portfolio.jpg', type: 'image' },
-    serviceId: 'engagement-makeup',
-  },
-  {
-    id: 'bridal-celebrity',
-    category: 'Bridal',
-    title: 'Bridal Elegance',
-    caption: 'A timeless bridal look framed by rich colour and intricate jewels.',
-    media: { src: '/2-portfolio.jpg', type: 'image' },
-    serviceId: 'bridal-makeup',
-  },
-  {
-    id: 'cocktail-celebrity',
-    category: 'Cocktail',
-    title: 'Cocktail Glam',
-    caption: 'Smoky definition and luminous skin, styled for the evening.',
-    media: { src: '/3-portfolio.jpg', type: 'image' },
-    serviceId: 'party-makeup',
-  },
-  {
-    id: 'color-full-celebrity',
-    category: 'Color Full',
-    title: 'Colorful Celebration',
-    caption: 'Soft rose tones and playful detail, finished with a radiant glow.',
-    media: { src: '/4.JPG', type: 'image' },
-    serviceId: 'special-occasion-makeup',
-  },
-  {
-    id: 'bridal-airbrush',
-    category: 'Bridal Airbrush',
-    title: 'Airbrush Bridal Finish',
-    caption: "A closer look at Keshav's bridal airbrush artistry.",
-    media: { src: '/5.MP4', type: 'video', poster: '/5-poster.jpg' },
-    serviceId: 'bridal-makeup',
-  },
-  {
-    id: 'celebrity-party',
-    category: 'Celebrity Party',
-    title: 'Celebrity Party Look',
-    caption: 'A statement party look, polished for lights and photographs.',
-    media: { src: '/6.m4v', type: 'video', poster: '/6-poster.jpg' },
-    serviceId: 'party-makeup',
-  },
+  { id: 'bridal-red', category: 'Bridal', title: 'Classic Bridal Red', caption: 'Traditional red bridal glamour with statement jewellery.', media: { src: '/makeup/mk1.JPG', type: 'image' }, serviceId: 'bridal-makeup' },
+  { id: 'soft-rose', category: 'Soft Glam', title: 'Soft Rose Glam', caption: 'A romantic rose-toned finish with elegant curls.', media: { src: '/makeup/mk2.JPG', type: 'image' }, serviceId: 'special-occasion-makeup' },
+  { id: 'pastel-party', category: 'Party Glam', title: 'Pastel Party Glow', caption: 'Pastel couture styling paired with luminous eye makeup.', media: { src: '/makeup/mk3.JPG', type: 'image' }, serviceId: 'party-makeup' },
+  { id: 'pink-editorial', category: 'Soft Glam', title: 'Pink Editorial', caption: 'Precise pink tones, crystal detail, and polished skin.', media: { src: '/makeup/mk4.JPG', type: 'image' }, serviceId: 'special-occasion-makeup' },
+  { id: 'modern-contour', category: 'Party Glam', title: 'Modern Party Contour', caption: 'Defined contour and statement liner for an evening look.', media: { src: '/makeup/mk5.JPG', type: 'image' }, serviceId: 'party-makeup' },
+  { id: 'colour-celebration', category: 'Engagement', title: 'Colourful Celebration', caption: 'Bright couture makeup balanced with delicate embellishment.', media: { src: '/makeup/mk6.JPG', type: 'image' }, serviceId: 'engagement-makeup' },
+  { id: 'refined-bridal', category: 'Bridal', title: 'Refined Bridal Makeup', caption: 'A warm, polished bridal look with softly sculpted eyes.', media: { src: '/makeup/mk7.JPG', type: 'image' }, serviceId: 'bridal-makeup' },
+  { id: 'green-traditional', category: 'Engagement', title: 'Traditional Green Detail', caption: 'Pearlescent makeup framed by rich green jewellery.', media: { src: '/makeup/mk8.JPG', type: 'image' }, serviceId: 'engagement-makeup' },
+  { id: 'rajputana-regal', category: 'Reception', title: 'Regal Reception', caption: 'Deep red tones and dramatic jewellery for a reception-ready look.', media: { src: '/makeup/mk9.JPG', type: 'image' }, serviceId: 'reception-makeup' },
+  { id: 'silver-bridal', category: 'Reception', title: 'Silver Gown Glam', caption: 'Silver couture makeup with soft metallic eye definition.', media: { src: '/makeup/mk10.JPG', type: 'image' }, serviceId: 'reception-makeup' },
+  { id: 'lehenga-editorial', category: 'Reception', title: 'Lehenga Editorial', caption: 'Strong evening makeup suited to bold lehenga details.', media: { src: '/makeup/mk11.JPG', type: 'image' }, serviceId: 'reception-makeup' },
+  { id: 'glitter-reception', category: 'Reception', title: 'Glitter Reception Look', caption: 'Sparkling white couture paired with sculpted party makeup.', media: { src: '/makeup/mk12.JPG', type: 'image' }, serviceId: 'reception-makeup' },
+  { id: 'royal-hairstyle', category: 'Bridal', title: 'Royal Hairstyling', caption: 'Intricate royal blue styling with a dramatic curled finish.', media: { src: '/makeup/mk13.JPG', type: 'image' }, serviceId: 'hair-styling-draping' },
+  { id: 'blue-couture', category: 'Party Glam', title: 'Blue Couture Glam', caption: 'Cool blue couture with luminous, camera-ready makeup.', media: { src: '/makeup/mk14.JPG', type: 'image' }, serviceId: 'party-makeup' },
+  { id: 'bow-hairstyle', category: 'Soft Glam', title: 'Statement Hair Bow', caption: 'A polished side bow and soft waves for a playful occasion.', media: { src: '/makeup/mk15.JPG', type: 'image' }, serviceId: 'hair-styling-draping' },
+  { id: 'floral-bridal', category: 'Bridal', title: 'Floral Bridal Styling', caption: 'Ornate lehenga styling completed with romantic curls.', media: { src: '/makeup/mk16.JPG', type: 'image' }, serviceId: 'bridal-makeup' },
 ];

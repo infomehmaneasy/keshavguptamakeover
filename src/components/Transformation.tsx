@@ -35,7 +35,7 @@ export default function Transformation({ onPortfolio }: Props) {
             <span className="italic text-champagne"> revealed.</span>
           </h2>
           <p className="text-sm text-ivory/60 mt-6 max-w-lg mx-auto">
-            A cinematic two-image composition — inspiration beside the finished look. When genuine paired before-and-after photographs are available, this slider will compare them directly.
+            A curated pair of reception looks, brought together to explore the shift in mood and styling.
           </p>
         </header>
 
@@ -52,10 +52,9 @@ export default function Transformation({ onPortfolio }: Props) {
           onTouchEnd={stopDrag}
           className="relative w-full aspect-[4/3] md:aspect-[16/9] max-w-4xl mx-auto overflow-hidden select-none cursor-ew-resize"
         >
-          {/* Replaceable design references; not a before/after pairing. */}
           <img
-            src="https://images.pexels.com/photos/29354292/pexels-photo-29354292.jpeg?auto=compress&cs=tinysrgb&w=1400"
-            alt="Editorial bridal portrait reference"
+            src="/makeup/mk11.JPG"
+            alt="Reception lehenga makeup look"
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -63,14 +62,13 @@ export default function Transformation({ onPortfolio }: Props) {
             Reference image 02
           </span>
 
-          {/* Overlay (inspiration) clipped */}
           <div
             className="absolute inset-0 overflow-hidden"
             style={{ width: `${pos}%` }}
           >
             <img
-              src="https://images.pexels.com/photos/30825631/pexels-photo-30825631.jpeg?auto=compress&cs=tinysrgb&w=1400"
-              alt="Editorial makeup portrait reference"
+              src="/makeup/mk9.JPG"
+              alt="Regal reception makeup look"
               loading="lazy"
               className="absolute inset-0 h-full object-cover"
               style={{ width: `${(100 / pos) * 100}%`, maxWidth: 'none' }}

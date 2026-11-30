@@ -1,16 +1,14 @@
 import { motion, useScroll, useTransform, type Variants } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { ChevronDown, ArrowRight, Pause, Play } from '@/components/icons';
-import { heroPoster, heroVideo } from '@/config/media';
+import { useRef } from 'react';
+import { ChevronDown, ArrowRight } from '@/components/icons';
+import { heroImage } from '@/config/media';
 import { useReducedMotion } from '@/hooks/useReveal';
 
 type Props = { onBook: () => void; onExplore: () => void };
 
 export default function Hero({ onBook, onExplore }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
-  const [videoPlaying, setVideoPlaying] = useState(!reduced);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start start', 'end start'],
@@ -19,22 +17,6 @@ export default function Hero({ onBook, onExplore }: Props) {
   const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const toggleVideo = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      try {
-        await video.play();
-        setVideoPlaying(true);
-      } catch (error) {
-        console.error('Hero video playback could not start.', error);
-      }
-    } else {
-      video.pause();
-      setVideoPlaying(false);
-    }
-  };
-
   const lineParent: Variants = {
     hidden: {},
     show: { transition: { staggerChildren: reduced ? 0 : 0.18, delayChildren: reduced ? 0 : 0.3 } },
@@ -63,32 +45,16 @@ export default function Hero({ onBook, onExplore }: Props) {
             style={reduced ? undefined : { y: imgY, scale: imgScale }}
             className="absolute inset-0"
           >
-            <video
-              ref={videoRef}
-              src={heroVideo}
-              poster={heroPoster}
-              autoPlay={!reduced}
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Makeup artistry by Keshav Gupta"
+            <img
+              src={heroImage}
+              alt="Bridal makeup and hairstyling by Keshav Gupta"
+              decoding="async"
               className="w-full h-full object-cover object-[center_32%] md:object-center"
-              onPlay={() => setVideoPlaying(true)}
-              onPause={() => setVideoPlaying(false)}
             />
           </motion.div>
           <span className="absolute bottom-5 left-5 z-10 bg-espresso/60 px-3 py-1.5 text-[9px] uppercase tracking-widest text-ivory backdrop-blur-sm">
             A look for the spotlight
           </span>
-          <button
-            type="button"
-            onClick={toggleVideo}
-            aria-label={videoPlaying ? 'Pause featured makeup video' : 'Play featured makeup video'}
-            className="absolute bottom-5 right-5 z-10 flex h-10 w-10 items-center justify-center border border-ivory/60 bg-espresso/55 text-ivory backdrop-blur-sm transition-colors hover:bg-espresso/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
-          >
-            {videoPlaying ? <Pause size={15} /> : <Play size={15} />}
-          </button>
           <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-espresso/10" />
         </motion.div>
 

@@ -15,10 +15,12 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import MobileBookBar from '@/components/MobileBookBar';
 import BookingForm from '@/components/BookingForm';
+import Workshop from '@/components/Workshop';
+import AdminPanel from '@/components/AdminPanel';
 import { services, type Service } from '@/config/services';
 import type { PortfolioItem } from '@/config/portfolio';
 
-const sectionIds = ['home', 'about', 'services', 'pricing', 'portfolio', 'contact'];
+const sectionIds = ['home', 'about', 'services', 'workshop', 'pricing', 'portfolio', 'contact'];
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -26,6 +28,7 @@ export default function App() {
   const [bookingServiceId, setBookingServiceId] = useState<string | undefined>(undefined);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileBarVisible, setMobileBarVisible] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -83,6 +86,7 @@ export default function App() {
         <Hero onBook={() => openBooking()} onExplore={onExplore} />
         <Artist onBook={() => openBooking()} />
         <Services onBook={onBookFromService} />
+        <Workshop />
         <Pricing onBook={() => openBooking()} />
         <Transformation onPortfolio={onExplore} />
         <Portfolio onBook={onBookFromPortfolio} />
@@ -93,11 +97,12 @@ export default function App() {
         <Contact onBook={() => openBooking()} />
       </main>
 
-      <Footer onBook={() => openBooking()} onNav={onNav} />
+      <Footer onBook={() => openBooking()} onNav={onNav} onAdmin={() => setAdminOpen(true)} />
 
       <MobileBookBar visible={mobileBarVisible} onBook={() => openBooking()} />
 
       <BookingForm open={bookingOpen} onClose={closeBooking} initialServiceId={bookingServiceId} />
+      <AdminPanel open={adminOpen} onClose={() => setAdminOpen(false)} />
     </div>
   );
 }

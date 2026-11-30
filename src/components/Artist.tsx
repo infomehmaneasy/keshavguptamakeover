@@ -40,8 +40,8 @@ export default function Artist({ onBook }: Props) {
             </div>
             <div className="hidden md:block absolute -bottom-12 -right-2 lg:right-8 w-44 lg:w-56 aspect-[3/4] overflow-hidden border-8 border-ivory shadow-xl">
               <img
-                src="https://images.pexels.com/photos/3886313/pexels-photo-3886313.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Makeup application detail used as a replaceable editorial reference"
+                src="/makeup/mk7.JPG"
+                alt="Refined bridal makeup detail"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />

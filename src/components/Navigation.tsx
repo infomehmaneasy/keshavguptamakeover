@@ -8,11 +8,12 @@ import { displayContact } from '@/config/artist';
 type NavItem = { id: string; label: string };
 const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
+  { id: 'workshop', label: 'Workshop' },
   { id: 'pricing', label: 'Pricing' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
+  { id: 'about', label: 'About' },
 ];
 
 type Props = {

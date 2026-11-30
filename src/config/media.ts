@@ -1,5 +1,3 @@
-export const heroPoster = '/6-poster.jpg';
-
-export const heroVideo = '/6.m4v';
+export const heroImage = '/makeup/mk1.JPG';
 
 export const artistPortrait = '/keshav%20photo.png';

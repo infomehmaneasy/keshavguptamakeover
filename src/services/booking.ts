@@ -1,5 +1,6 @@
 import { contact } from '@/config/artist';
 import { bookingSettings } from '@/config/content';
+import { saveAppointmentBooking } from '@/services/store';
 
 export type BookingData = {
   fullName: string;
@@ -76,31 +77,20 @@ export function whatsappUrl(d: BookingData): string {
   if (!contact.whatsapp) {
     throw new Error('WhatsApp is not configured.');
   }
-  const base = `https://wa.me/${contact.whatsapp}`;
-  return `${base}?text=${encodeURIComponent(bookingSummary(d))}`;
+  const base = `https://api.whatsapp.com/send?phone=${contact.whatsapp}`;
+  return `${base}&text=${encodeURIComponent(bookingSummary(d))}`;
 }
 
 // Service layer — swap this for a real backend call without touching the UI.
 export async function submitBooking(d: BookingData): Promise<BookingResult> {
-  if (bookingSettings.demoMode) {
-    if (d.contactPreference === 'WhatsApp' && contact.whatsapp) {
-      return { ok: true, demo: true, whatsappUrl: whatsappUrl(d) };
-    }
-    return { ok: true, demo: true };
+  if (!contact.whatsapp) {
+    return { ok: false, error: 'WhatsApp is not configured. Please contact us directly.' };
   }
-  // Production wiring point:
-  // POST to an edge function / API route that writes to the bookings table.
-  // Replace the block below with a real fetch when the backend is configured.
   try {
-    const res = await fetch('/api/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(d),
-    });
-    if (!res.ok) throw new Error('Request failed');
-    return { ok: true, demo: false };
+    await saveAppointmentBooking(bookingSummary(d));
+    return { ok: true, demo: false, whatsappUrl: whatsappUrl(d) };
   } catch (error) {
-    console.error('Booking enquiry could not be submitted.', error);
-    return { ok: false, error: 'We could not deliver your enquiry right now. Please try again later.' };
+    console.error('Could not save appointment enquiry.', error);
+    return { ok: false, error: 'We could not save the enquiry. Please try again.' };
   }
 }

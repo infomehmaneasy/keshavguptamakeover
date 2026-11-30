@@ -102,6 +102,12 @@ export default function BookingForm({ open, onClose, initialServiceId }: Props) 
     if (res.ok) {
       setResult(res);
       setStep(4);
+      if (res.whatsappUrl) {
+        const whatsappUrl = res.whatsappUrl;
+        window.setTimeout(() => {
+          window.location.href = whatsappUrl;
+        }, 50);
+      }
     } else {
       setErrors({ submit: res.error });
     }
@@ -321,9 +327,6 @@ export default function BookingForm({ open, onClose, initialServiceId }: Props) 
                       );
                     })}
                   </div>
-                  <p className="text-xs text-taupe mt-5">
-                    This prototype does not send or store your details. They are only shared if you choose to copy them or continue in WhatsApp.
-                  </p>
                 </motion.div>
               )}
 
@@ -386,29 +389,19 @@ export default function BookingForm({ open, onClose, initialServiceId }: Props) 
                     <Check size={28} strokeWidth={1.5} className="text-burgundy" />
                   </motion.div>
                   <h3 className="font-display text-3xl mb-3">
-                    {result.demo ? 'Enquiry Prepared' : 'Enquiry Received'}
+                    Enquiry Prepared
                   </h3>
                   <p className="text-sm text-taupe max-w-sm mx-auto mb-6">
-                    {result.demo
-                      ? 'This is demo mode: your request has not been sent or saved. Use the options below to copy the details or open a configured WhatsApp enquiry.'
-                      : `Your request has been delivered and is awaiting confirmation. The artist will contact you via ${data.contactPreference} to discuss availability and details. This is not a confirmed appointment.`}
+                    Your request is ready. Continue in WhatsApp to send the complete booking details to Keshav Gupta.
                   </p>
-
-                  {result.demo && (
-                    <p className="text-[11px] uppercase tracking-widest text-taupe/60 mb-6 bg-espresso/5 inline-block px-3 py-1.5">
-                      Demo mode — enquiry not sent
-                    </p>
-                  )}
-
-                  {result.demo && result.whatsappUrl && (
+                  {result.whatsappUrl && (
                     <a href={result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-primary w-full max-w-xs mx-auto mb-3">
                       <MessageCircle size={14} strokeWidth={1.5} />
                       Continue in WhatsApp
                     </a>
                   )}
 
-                  {result.demo && (
-                    <div className="flex flex-col items-center gap-3">
+                  <div className="flex flex-col items-center gap-3">
                       <button onClick={copyEnquiry} className="btn-outline w-full max-w-xs">
                         <Copy size={14} strokeWidth={1.5} />
                         Copy Enquiry Details
@@ -427,8 +420,7 @@ export default function BookingForm({ open, onClose, initialServiceId }: Props) 
                           onFocus={(event) => event.currentTarget.select()}
                         />
                       </details>
-                    </div>
-                  )}
+                  </div>
 
                   <div className="mt-2">
                     <button onClick={onClose} className="btn-ghost mx-auto">Close</button>
@@ -456,9 +448,9 @@ export default function BookingForm({ open, onClose, initialServiceId }: Props) 
                 ) : (
                   <button onClick={submit} disabled={submitting} className="btn-primary disabled:opacity-60">
                     {submitting ? (
-                      <><Loader2 size={14} className="animate-spin" /> {bookingSettings.demoMode ? 'Preparing…' : 'Submitting…'}</>
+                      <><Loader2 size={14} className="animate-spin" /> Preparing…</>
                     ) : (
-                    <><CalendarDays size={14} strokeWidth={1.5} /> {bookingSettings.demoMode ? 'Prepare Enquiry' : 'Submit Enquiry'}</>
+                    <><CalendarDays size={14} strokeWidth={1.5} /> Send via WhatsApp</>
                     )}
                   </button>
                 )}

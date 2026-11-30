@@ -1,9 +1,27 @@
 import { CalendarDays } from '@/components/icons';
-import { pricingGroups } from '@/config/pricing';
+import { useEffect, useState } from 'react';
+import { getPricing } from '@/services/store';
+import type { PriceGroup } from '@/config/pricing';
 
 type Props = { onBook: () => void };
 
 export default function Pricing({ onBook }: Props) {
+  const [pricingGroups, setPricingGroups] = useState<PriceGroup[]>([]);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    const refresh = () => {
+      getPricing()
+        .then((groups) => { setPricingGroups(groups); setLoadError(''); })
+        .catch((error: unknown) => {
+          console.error('Could not load makeup pricing.', error);
+          setLoadError('Pricing is temporarily unavailable.');
+        });
+    };
+    window.addEventListener('kgm-pricing-updated', refresh);
+    refresh();
+    return () => window.removeEventListener('kgm-pricing-updated', refresh);
+  }, []);
   return (
     <section id="pricing" className="py-24 md:py-32 bg-ivory grain">
       <div className="max-w-editorial mx-auto px-5 sm:px-8">
@@ -14,6 +32,7 @@ export default function Pricing({ onBook }: Props) {
           </h2>
         </header>
 
+        {loadError && <p role="alert" className="text-center text-sm text-burgundy mb-6">{loadError}</p>}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pricingGroups.map((group) => (
             <article key={group.title} className="bg-white/80 p-6 md:p-8 border border-espresso/10">

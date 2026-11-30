@@ -3,7 +3,7 @@ export type FaqItem = { q: string; a: string };
 export const faqs: FaqItem[] = [
   {
     q: 'How do I book an appointment?',
-    a: 'Use the appointment form to prepare your request. In this prototype, details are not sent or stored; you can copy them or continue in WhatsApp using the artist’s listed number. A live booking connection must be added before web enquiries can be received directly by the artist.',
+    a: 'Use the appointment form to prepare your request, then continue in WhatsApp to send the complete details to the artist. A copy of the enquiry is also retained for review in the website admin panel.',
   },
   {
     q: 'How early should I book my wedding date?',
@@ -53,42 +53,12 @@ export type InstagramPost = {
 };
 
 export const instagramPosts: InstagramPost[] = [
-  {
-    image:
-      'https://images.pexels.com/photos/2531734/pexels-photo-2531734.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial bridal portrait reference — replace with an approved artist image',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/29354292/pexels-photo-29354292.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial bridal close-up reference — replace with an approved artist image',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/30825631/pexels-photo-30825631.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial makeup detail reference — replace with an approved artist image',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/20790059/pexels-photo-20790059.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial reception makeup reference — replace with an approved artist image',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/35395104/pexels-photo-35395104.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial bridal jewellery and makeup reference — replace with an approved artist image',
-  },
-  {
-    image:
-      'https://images.pexels.com/photos/35470101/pexels-photo-35470101.jpeg?auto=compress&cs=tinysrgb&w=600',
-    url: null,
-    alt: 'Editorial party makeup reference — replace with an approved artist image',
-  },
+  { image: '/makeup/mk1.JPG', url: null, alt: 'Classic bridal makeup with red couture and traditional jewellery' },
+  { image: '/makeup/mk2.JPG', url: null, alt: 'Soft rose bridal makeup and curled hair' },
+  { image: '/makeup/mk4.JPG', url: null, alt: 'Pink editorial makeup with crystal accents' },
+  { image: '/makeup/mk8.JPG', url: null, alt: 'Traditional green bridal jewellery and pearl makeup' },
+  { image: '/makeup/mk9.JPG', url: null, alt: 'Regal reception makeup with statement jewellery' },
+  { image: '/makeup/mk12.JPG', url: null, alt: 'Silver glitter reception makeup and couture' },
 ];
 
 export const appointmentSteps = [
@@ -131,9 +101,6 @@ export const makeupStyles: string[] = [
 export const contactPreferences: ('WhatsApp' | 'Phone Call')[] = ['WhatsApp', 'Phone Call'];
 
 export const bookingSettings = {
-  // Demo mode: prepares the enquiry locally and clearly labels it as not sent.
-  // Set to false and wire submitBooking() to a real backend to go live.
-  demoMode: true,
   minDate: (() => {
     const today = new Date();
     today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
